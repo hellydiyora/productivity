@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hells' Summer Internship Hustle 🚀</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5ff; padding: 20px; min-height: 100vh; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 { font-size: 24px; color: #1a1a2e; }
+  .header p { color: #666; font-size: 14px; margin-top: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .legend span { font-size: 11px; padding: 3px 8px; border-radius: 12px; background: #f3f4f6; color: #374151; }
+  .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
+  .day-btn { padding: 10px 4px; border: 2px solid #e5e7eb; border-radius: 10px; background: white; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .day-btn:hover { border-color: #a5b4fc; }
+  .day-btn.active { border-color: #4f46e5; background: #eef2ff; }
+  .day-btn .emoji { font-size: 20px; }
+  .day-btn .label { font-size: 11px; font-weight: 600; color: #374151; }
+  .day-detail { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border: 1px solid #e5e7eb; display: none; }
+  .day-detail.active { display: block; }
+  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .day-header .emoji { font-size: 28px; }
+  .day-header h2 { font-size: 20px; color: #1a1a2e; }
+  .day-tag { font-size: 12px; padding: 2px 10px; border-radius: 20px; font-weight: 500; color: #374151; }
+  .block { display: flex; gap: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fafafa; margin-bottom: 8px; }
+  .block.work { background: #fff7ed; }
+  .block.rest { background: #f0fdf4; }
+  .block-time { min-width: 100px; font-size: 12px; font-weight: 600; color: #6b7280; padding-top: 2px; }
+  .block-task { font-size: 14px; font-weight: 600; color: #1f2937; }
+  .block-note { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  .tips-btn { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 12px; background: white; cursor: pointer; font-size: 14px; font-weight: 600; color: #374151; transition: all 0.2s; }
+  .tips-btn.active { background: #fef9c3; }
+  .tips-box { margin-top: 10px; padding: 16px; background: #fffbeb; border-radius: 12px; border: 1px solid #fde68a; display: none; }
+  .tips-box.active { display: block; }
+  .tips-box div { padding: 6px 0; font-size: 13px; color: #92400e; }
+  .strategy-section { margin-top: 24px; background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 16px; padding: 24px; color: white; }
+  .strategy-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .strategy-section .subtitle { font-size: 13px; color: #c7d2fe; margin-bottom: 16px; }
+  .strat-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .strat-tab { padding: 6px 14px; border-radius: 20px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.1); color: #c7d2fe; transition: all 0.2s; }
+  .strat-tab.active { background: #818cf8; color: white; }
+  .strat-panel { display: none; }
+  .strat-panel.active { display: block; }
+  .num-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .num-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.1); }
+  .num-card .icon { font-size: 24px; }
+  .num-card .value { font-size: 22px; font-weight: 700; color: #a5b4fc; }
+  .num-card .label { font-size: 13px; font-weight: 600; }
+  .num-card .detail { font-size: 11px; color: #a5b4fc; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { padding: 8px 6px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.2); color: #a5b4fc; font-size: 11px; }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .total-row { background: rgba(129,140,248,0.2); font-weight: 700; }
+  .td-apps { color: #86efac; }
+  .td-prep { color: #93c5fd; }
+  .td-project { color: #c4b5fd; }
+  .td-network { color: #fcd34d; }
+  .td-other { color: #d1d5db; }
+  .mix-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mix-bar { height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; min-width: 45px; }
+  .mix-label { font-size: 13px; font-weight: 600; }
+  .mix-desc { font-size: 11px; color: #a5b4fc; }
+  .info-box { margin-top: 8px; padding: 12px; border-radius: 10px; font-size: 12px; }
+  .info-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+  .info-yellow { background: rgba(255,255,255,0.06); color: #c7d2fe; }
+  .info-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .timeline-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px; }
+  .timeline-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .timeline-month { font-size: 16px; font-weight: 700; }
+  .timeline-focus { font-size: 12px; padding: 2px 10px; border-radius: 12px; background: rgba(129,140,248,0.3); color: #c7d2fe; }
+  .timeline-bar { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-bottom: 8px; }
+  .timeline-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #818cf8, #6366f1); }
+  .timeline-tasks { font-size: 12px; color: #c7d2fe; }
+  .platform-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 8px; }
+  .platform-name { font-size: 14px; font-weight: 600; }
+  .platform-note { font-size: 11px; color: #a5b4fc; }
+  .platform-priority { font-size: 12px; white-space: nowrap; }
+  .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #9ca3af; }
+  @media(max-width:500px) {
+    .day-grid { grid-template-columns: repeat(4, 1fr); }
+    .num-grid { grid-template-columns: 1fr; }
+    .block { flex-direction: column; gap: 4px; }
+    .block-time { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Hells' Summer Internship Hustle 🚀</h1>
+    <p>Tap a day to see the plan</p>
+  </div>
+
+  <div class="legend">
+    <span>🌅 Routine</span><span>📝 Applications</span><span>📚 Assignments</span>
+    <span>💼 Work</span><span>🧠 Interview Prep</span><span>🛠️ Projects</span>
+    <span>🤝 Networking</span><span>🧹 Chores</span><span>😌 Rest</span>
+  </div>
+
+  <div class="day-grid" id="dayGrid"></div>
+  <div id="dayDetails"></div>
+
+  <button class="tips-btn" id="tipsBtn" onclick="toggleTips()">💡 Show Pro Tips ▼</button>
+  <div class="tips-box" id="tipsBox">
+    <div>🎯 Weekly goal: 15–25 tailored applications</div>
+    <div>📊 Track applications in a spreadsheet (company, status, follow-up date)</div>
+    <div>💡 1–2 LeetCode problems per prep session</div>
+    <div>😴 Sleep by 12:30–1 AM → Wake at 8 AM (7+ hrs)</div>
+    <div>🧹 Batch chores into 1–2 weekly slots</div>
+    <div>📱 Use Tue/Sun mornings & Sun nights for quick wins</div>
+  </div>
+
+  <!-- STRATEGY SECTION -->
+  <div class="strategy-section">
+    <h2>📊 Internship Game Plan</h2>
+    <p class="subtitle">Your roadmap to landing that summer internship</p>
+    <div class="strat-tabs" id="stratTabs"></div>
+    <div id="stratPanels"></div>
+  </div>
+
+  <div class="footer">Sleep target: 12:30–1:00 AM → Wake: 8:00 AM (7+ hours) 💤</div>
+</div>
+
+<script>
+const schedule = [
+  { day:"Monday", emoji:"😤", tag:"Busy Day", tagBg:"#fee2e2", blocks:[
+    {time:"Whenever possible",task:"Quick Applications / Review Flashcards",type:"apps",note:"Even 20–30 min counts"}
+  ]},
+  { day:"Tuesday", emoji:"💼", tag:"Work Day (1–11 PM)", tagBg:"#ffedd5", blocks:[
+    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
+    {time:"9:00 – 10:30",task:"Assignments",type:"study"},
+    {time:"10:30 – 12:30",task:"Job Applications",type:"apps",note:"Tailor resumes, apply"},
+    {time:"1:00 – 11:00",task:"Work",type:"work"}
+  ]},
+  { day:"Wednesday", emoji:"🚀", tag:"Application Day", tagBg:"#dcfce7", blocks:[
+    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
+    {time:"9:00 – 12:00",task:"Job Applications",type:"apps",note:"Tailor resumes, cover letters, apply"},
+    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
+    {time:"1:00 – 3:00",task:"Networking",type:"network",note:"LinkedIn, recruiters, virtual events"},
+    {time:"3:00 – 5:30",task:"Assignments",type:"study"},
+    {time:"5:30 – 6:30",task:"Chores",type:"chores"},
+    {time:"Evening",task:"Rest / Social",type:"rest"}
+  ]},
+  { day:"Thursday", emoji:"😤", tag:"Busy Day", tagBg:"#fee2e2", blocks:[
+    {time:"Whenever possible",task:"Quick Applications / Review Flashcards",type:"apps",note:"Even 20–30 min counts"}
+  ]},
+  { day:"Friday", emoji:"💻", tag:"Interview Prep Day", tagBg:"#dbeafe", blocks:[
+    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
+    {time:"9:00 – 12:00",task:"Interview Prep",type:"prep",note:"LeetCode, system design, behavioral Qs"},
+    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
+    {time:"1:00 – 4:00",task:"Project Work",type:"project",note:"Build/improve portfolio projects"},
+    {time:"4:00 – 5:00",task:"Chores",type:"chores"},
+    {time:"Evening",task:"Free Time 🎉",type:"rest"}
+  ]},
+  { day:"Saturday", emoji:"⚡", tag:"Flex / Deep Work Day", tagBg:"#f3e8ff", blocks:[
+    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
+    {time:"9:00 – 12:00",task:"Interview Prep OR Project Work",type:"prep",note:"Whichever needs more attention"},
+    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
+    {time:"1:00 – 3:00",task:"Assignments (Catch up / Get ahead)",type:"study"},
+    {time:"3:00 – 4:00",task:"Chores",type:"chores"},
+    {time:"4:00 onwards",task:"Personal Time / Social",type:"rest"}
+  ]},
+  { day:"Sunday", emoji:"💼", tag:"Work Day (9 AM – 8 PM)", tagBg:"#ffedd5", blocks:[
+    {time:"8:00 – 8:45",task:"Wake Up + Morning Routine",type:"routine"},
+    {time:"9:00 – 8:00 PM",task:"Work",type:"work"},
+    {time:"9:00 – 10:30",task:"Interview Prep",type:"prep",note:"LeetCode or behavioral practice"},
+    {time:"10:30 – 12:00",task:"Job Applications / Follow-ups",type:"apps",note:"Apply or follow up with recruiters"},
+    {time:"12:00 →",task:"Wind down → Sleep by 1 AM",type:"routine"}
+  ]}
+];
+
+let selectedDay = null;
+
+// Render day buttons
+const grid = document.getElementById('dayGrid');
+schedule.forEach((d, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'day-btn';
+  btn.innerHTML = `<div class="emoji">${d.emoji}</div><div class="label">${d.day.slice(0,3)}</div>`;
+  btn.onclick = () => selectDay(i);
+  btn.id = 'dayBtn' + i;
+  grid.appendChild(btn);
+});
+
+function selectDay(i) {
+  if (selectedDay === i) { selectedDay = null; } else { selectedDay = i; }
+  document.querySelectorAll('.day-btn').forEach((b,j) => b.classList.toggle('active', j === selectedDay));
+  renderDayDetail();
+}
+
+function renderDayDetail() {
+  const container = document.getElementById('dayDetails');
+  if (selectedDay === null) { container.innerHTML = ''; return; }
+  const d = schedule[selectedDay];
+  let html = `<div class="day-detail active">
+    <div class="day-header">
+      <span class="emoji">${d.emoji}</span>
+      <div><h2>${d.day}</h2><span class="day-tag" style="background:${d.tagBg}">${d.tag}</span></div>
+    </div>`;
+  d.blocks.forEach(b => {
+    const cls = b.type === 'work' ? ' work' : b.type === 'rest' ? ' rest' : '';
+    html += `<div class="block${cls}">
+      <div class="block-time">${b.time}</div>
+      <div><div class="block-task">${b.task}</div>${b.note ? `<div class="block-note">${b.note}</div>` : ''}</div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function toggleTips() {
+  const box = document.getElementById('tipsBox');
+  const btn = document.getElementById('tipsBtn');
+  const active = box.classList.toggle('active');
+  btn.classList.toggle('active', active);
+  btn.textContent = active ? '💡 Hide Tips ▲' : '💡 Show Pro Tips ▼';
+}
+
+// Strategy tabs
+const stratTabs = [
+  {key:"numbers",label:"🎯 Targets"},
+  {key:"weekly",label:"📅 Weekly Split"},
+  {key:"mix",label:"🎰 Application Mix"},
+  {key:"timeline",label:"📆 Timeline"},
+  {key:"platforms",label:"🌐 Where to Apply"}
+];
+
+let activeStrat = "numbers";
+const tabsEl = document.getElementById('stratTabs');
+stratTabs.forEach(t => {
+  const btn = document.createElement('button');
+  btn.className = 'strat-tab' + (t.key === activeStrat ? ' active' : '');
+  btn.textContent = t.label;
+  btn.id = 'stab_' + t.key;
+  btn.onclick = () => { activeStrat = t.key; renderStrategy(); };
+  tabsEl.appendChild(btn);
+});
+
+function renderStrategy() {
+  document.querySelectorAll('.strat-tab').forEach(b => b.classList.toggle('active', b.id === 'stab_' + activeStrat));
+  const panel = document.getElementById('stratPanels');
+  let h = '';
+
+  if (activeStrat === 'numbers') {
+    const nums = [
+      {label:"Applications / Week",value:"15–25",icon:"📝",detail:"Quality > quantity, but you need volume too"},
+      {label:"Total by Summer",value:"150–300+",icon:"🎯",detail:"~12 weeks of grinding (Mar–May)"},
+      {label:"Expected Callbacks",value:"5–10%",icon:"📞",detail:"So 15–30 callbacks from 300 apps"},
+      {label:"LeetCode / Week",value:"5–8",icon:"🧠",detail:"Focus on Medium, patterns > random"},
+      {label:"Networking Messages / Week",value:"5–10",icon:"🤝",detail:"LinkedIn cold outreach + referrals"},
+      {label:"Projects Active",value:"1–2",icon:"🛠️",detail:"Keep portfolio fresh & talking points ready"}
+    ];
+    h = '<div class="num-grid">';
+    nums.forEach(n => {
+      h += `<div class="num-card"><div class="icon">${n.icon}</div><div class="value">${n.value}</div><div class="label">${n.label}</div><div class="detail">${n.detail}</div></div>`;
+    });
+    h += '</div>';
+  }
+
+  if (activeStrat === 'weekly') {
+    const rows = [
+      {day:"Tue Morning",apps:"2–3",prep:"—",project:"—",network:"—",other:"Assignments"},
+      {day:"Wednesday",apps:"6–10",prep:"—",project:"—",network:"5–10 msgs",other:"Assignments"},
+      {day:"Friday",apps:"—",prep:"2–3 LC",project:"3 hrs",network:"—",other:"—"},
+      {day:"Saturday",apps:"3–5",prep:"2–3 LC",project:"Flex",network:"—",other:"Assignments"},
+      {day:"Sun Night",apps:"2–3",prep:"1–2 LC",project:"—",network:"Follow-ups",other:"—"},
+      {day:"TOTAL",apps:"15–25",prep:"5–8 LC",project:"3–6 hrs",network:"5–10",other:"—"}
+    ];
+    h = '<div style="overflow-x:auto"><table><thead><tr><th>Day</th><th>Apps</th><th>LeetCode</th><th>Project</th><th>Network</th><th>Other</th></tr></thead><tbody>';
+    rows.forEach(r => {
+      const cls = r.day === 'TOTAL' ? ' class="total-row"' : '';
+      h += `<tr${cls}><td>${r.day}</td><td class="td-apps">${r.apps}</td><td class="td-prep">${r.prep}</td><td class="td-project">${r.project}</td><td class="td-network">${r.network}</td><td class="td-other">${r.other}</td></tr>`;
+    });
+    h += '</tbody></table></div>';
+  }
+
+  if (activeStrat === 'mix') {
+    const items = [
+      {cat:"Dream Companies",pct:20,desc:"FAANG, top tech — long shot but worth it",color:"#8b5cf6"},
+      {cat:"Strong Match",pct:40,desc:"Mid-size tech, companies matching your stack",color:"#3b82f6"},
+      {cat:"Safety Net",pct:25,desc:"Startups, smaller companies, local firms",color:"#10b981"},
+      {cat:"Wild Cards",pct:15,desc:"Non-tech companies with SWE roles, gov, consulting",color:"#f59e0b"}
+    ];
+    items.forEach(it => {
+      h += `<div class="mix-item"><div class="mix-bar" style="width:${it.pct*2.5}px;background:${it.color}">${it.pct}%</div><div><div class="mix-label">${it.cat}</div><div class="mix-desc">${it.desc}</div></div></div>`;
+    });
+    h += '<div class="info-box info-yellow">💡 <strong>Key insight:</strong> Don\'t put all eggs in one basket. If you apply to 20/week, that\'s ~4 dream, 8 strong match, 5 safety, 3 wild cards.</div>';
+  }
+
+  if (activeStrat === 'timeline') {
+    const tl = [
+      {month:"March",focus:"Heavy Applying",tasks:"Apply aggressively, fix resume, start LeetCode routine",intensity:95},
+      {month:"April",focus:"Apply + Interview Prep",tasks:"Keep applying, ramp up interview prep as callbacks come",intensity:85},
+      {month:"May",focus:"Interviews + Last Push",tasks:"Focus on interviews, still apply to late-posting companies",intensity:75}
+    ];
+    tl.forEach(t => {
+      h += `<div class="timeline-card"><div class="timeline-top"><span class="timeline-month">${t.month}</span><span class="timeline-focus">${t.focus}</span></div><div class="timeline-bar"><div class="timeline-fill" style="width:${t.intensity}%"></div></div><div class="timeline-tasks">${t.tasks}</div></div>`;
+    });
+    h += '<div class="info-box info-red">⚠️ <strong>It\'s March already — peak hiring season is NOW.</strong> Many summer positions fill by April. Start today, not tomorrow.</div>';
+  }
+
+  if (activeStrat === 'platforms') {
+    const pl = [
+      {name:"LinkedIn",priority:"🔥 High",note:"Easy Apply + networking combo"},
+      {name:"Company Career Pages",priority:"🔥 High",note:"Direct apps often get more attention"},
+      {name:"Handshake",priority:"🔥 High",note:"NEU-specific postings, use Khoury network"},
+      {name:"Indeed / Glassdoor",priority:"⚡ Medium",note:"Cast a wide net"},
+      {name:"GitHub Jobs / Wellfound",priority:"⚡ Medium",note:"Startup-focused roles"},
+      {name:"Referrals",priority:"🔥🔥 Highest",note:"Ask classmates, professors, alumni — #1 way in"}
+    ];
+    pl.forEach(p => {
+      h += `<div class="platform-item"><div><div class="platform-name">${p.name}</div><div class="platform-note">${p.note}</div></div><span class="platform-priority">${p.priority}</span></div>`;
+    });
+    h += '<div class="info-box info-green">🔑 <strong>Pro tip:</strong> Referrals have a 5–10x higher callback rate. Tap into Northeastern\'s co-op network and alumni on LinkedIn.</div>';
+  }
+
+  panel.innerHTML = h;
+}
+
+renderStrategy();
+</script>
+</body>
+</html>
