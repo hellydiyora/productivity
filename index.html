@@ -1,326 +1,1287 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hells' Summer Internship Hustle 🚀</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5ff; padding: 20px; min-height: 100vh; }
-  .container { max-width: 700px; margin: 0 auto; }
-  .header { text-align: center; margin-bottom: 24px; }
-  .header h1 { font-size: 24px; color: #1a1a2e; }
-  .header p { color: #666; font-size: 14px; margin-top: 6px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
-  .legend span { font-size: 11px; padding: 3px 8px; border-radius: 12px; background: #f3f4f6; color: #374151; }
-  .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 20px; }
-  .day-btn { padding: 10px 4px; border: 2px solid #e5e7eb; border-radius: 10px; background: white; cursor: pointer; text-align: center; transition: all 0.2s; }
-  .day-btn:hover { border-color: #a5b4fc; }
-  .day-btn.active { border-color: #4f46e5; background: #eef2ff; }
-  .day-btn .emoji { font-size: 20px; }
-  .day-btn .label { font-size: 11px; font-weight: 600; color: #374151; }
-  .day-detail { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border: 1px solid #e5e7eb; display: none; }
-  .day-detail.active { display: block; }
-  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .day-header .emoji { font-size: 28px; }
-  .day-header h2 { font-size: 20px; color: #1a1a2e; }
-  .day-tag { font-size: 12px; padding: 2px 10px; border-radius: 20px; font-weight: 500; color: #374151; }
-  .block { display: flex; gap: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fafafa; margin-bottom: 8px; }
-  .block.work { background: #fff7ed; }
-  .block.rest { background: #f0fdf4; }
-  .block-time { min-width: 100px; font-size: 12px; font-weight: 600; color: #6b7280; padding-top: 2px; }
-  .block-task { font-size: 14px; font-weight: 600; color: #1f2937; }
-  .block-note { font-size: 12px; color: #6b7280; margin-top: 2px; }
-  .tips-btn { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 12px; background: white; cursor: pointer; font-size: 14px; font-weight: 600; color: #374151; transition: all 0.2s; }
-  .tips-btn.active { background: #fef9c3; }
-  .tips-box { margin-top: 10px; padding: 16px; background: #fffbeb; border-radius: 12px; border: 1px solid #fde68a; display: none; }
-  .tips-box.active { display: block; }
-  .tips-box div { padding: 6px 0; font-size: 13px; color: #92400e; }
-  .strategy-section { margin-top: 24px; background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 16px; padding: 24px; color: white; }
-  .strategy-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-  .strategy-section .subtitle { font-size: 13px; color: #c7d2fe; margin-bottom: 16px; }
-  .strat-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-  .strat-tab { padding: 6px 14px; border-radius: 20px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.1); color: #c7d2fe; transition: all 0.2s; }
-  .strat-tab.active { background: #818cf8; color: white; }
-  .strat-panel { display: none; }
-  .strat-panel.active { display: block; }
-  .num-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .num-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.1); }
-  .num-card .icon { font-size: 24px; }
-  .num-card .value { font-size: 22px; font-weight: 700; color: #a5b4fc; }
-  .num-card .label { font-size: 13px; font-weight: 600; }
-  .num-card .detail { font-size: 11px; color: #a5b4fc; margin-top: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th { padding: 8px 6px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.2); color: #a5b4fc; font-size: 11px; }
-  td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .total-row { background: rgba(129,140,248,0.2); font-weight: 700; }
-  .td-apps { color: #86efac; }
-  .td-prep { color: #93c5fd; }
-  .td-project { color: #c4b5fd; }
-  .td-network { color: #fcd34d; }
-  .td-other { color: #d1d5db; }
-  .mix-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .mix-bar { height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; min-width: 45px; }
-  .mix-label { font-size: 13px; font-weight: 600; }
-  .mix-desc { font-size: 11px; color: #a5b4fc; }
-  .info-box { margin-top: 8px; padding: 12px; border-radius: 10px; font-size: 12px; }
-  .info-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
-  .info-yellow { background: rgba(255,255,255,0.06); color: #c7d2fe; }
-  .info-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
-  .timeline-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px; }
-  .timeline-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .timeline-month { font-size: 16px; font-weight: 700; }
-  .timeline-focus { font-size: 12px; padding: 2px 10px; border-radius: 12px; background: rgba(129,140,248,0.3); color: #c7d2fe; }
-  .timeline-bar { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-bottom: 8px; }
-  .timeline-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #818cf8, #6366f1); }
-  .timeline-tasks { font-size: 12px; color: #c7d2fe; }
-  .platform-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 8px; }
-  .platform-name { font-size: 14px; font-weight: 600; }
-  .platform-note { font-size: 11px; color: #a5b4fc; }
-  .platform-priority { font-size: 12px; white-space: nowrap; }
-  .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #9ca3af; }
-  @media(max-width:500px) {
-    .day-grid { grid-template-columns: repeat(4, 1fr); }
-    .num-grid { grid-template-columns: 1fr; }
-    .block { flex-direction: column; gap: 4px; }
-    .block-time { min-width: auto; }
-  }
+body{font-family:'Calibri','Segoe UI',Arial,sans-serif;line-height:1.7;color:#222;max-width:800px;margin:0 auto;padding:30px 20px;background:#fff;font-size:15px}
+h1{font-size:26px;text-align:center;color:#1a1a2e;border-bottom:3px solid #e94560;padding-bottom:8px;margin:30px 0 10px}
+h2{font-size:21px;color:#e94560;border-bottom:2px solid #eee;padding-bottom:5px;margin:35px 0 8px}
+h3{font-size:17px;color:#0f3460;margin:22px 0 6px}
+p{margin:8px 0}
+b{color:#222}
+
+.real{background:#d1ecf1;border-left:4px solid #17a2b8;padding:8px 12px;margin:10px 0;font-style:italic}
+.tip{background:#d4edda;border-left:4px solid #28a745;padding:8px 12px;margin:10px 0}
+.warn{background:#f8d7da;border-left:4px solid #dc3545;padding:8px 12px;margin:10px 0}
+.phase{background:#1a1a2e;color:#fff;padding:14px 18px;font-size:19px;font-weight:bold;margin:35px 0 12px}
+
+pre{background:#0d0d0d;color:#d4d4d4;padding:14px 16px;font-family:'Consolas','Courier New','Lucida Console',monospace;font-size:13px;line-height:1.6;margin:8px 0 14px;white-space:pre-wrap;word-wrap:break-word;border:1px solid #333}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{background:#1a1a2e;color:#fff;padding:8px;text-align:left;border:1px solid #444}
+td{padding:7px 9px;border:1px solid #ccc}
+tr:nth-child(even){background:#f5f5f5}
+
+.sel-btn{position:fixed;bottom:20px;right:20px;background:#e94560;color:#fff;border:none;padding:12px 20px;cursor:pointer;font-size:14px;font-weight:bold;z-index:999}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <h1>Hells' Summer Internship Hustle 🚀</h1>
-    <p>Tap a day to see the plan</p>
-  </div>
 
-  <div class="legend">
-    <span>🌅 Routine</span><span>📝 Applications</span><span>📚 Assignments</span>
-    <span>💼 Work</span><span>🧠 Interview Prep</span><span>🛠️ Projects</span>
-    <span>🤝 Networking</span><span>🧹 Chores</span><span>😌 Rest</span>
-  </div>
+<button class="sel-btn" onclick="(function(){var r=document.createRange();r.selectNodeContents(document.body);var s=window.getSelection();s.removeAllRanges();s.addRange(r)})()">📋 Select All</button>
 
-  <div class="day-grid" id="dayGrid"></div>
-  <div id="dayDetails"></div>
+<h1>JavaScript for DSA — Basic to Advanced Complete Guide</h1>
 
-  <button class="tips-btn" id="tipsBtn" onclick="toggleTips()">💡 Show Pro Tips ▼</button>
-  <div class="tips-box" id="tipsBox">
-    <div>🎯 Weekly goal: 15–25 tailored applications</div>
-    <div>📊 Track applications in a spreadsheet (company, status, follow-up date)</div>
-    <div>💡 1–2 LeetCode problems per prep session</div>
-    <div>😴 Sleep by 12:30–1 AM → Wake at 8 AM (7+ hrs)</div>
-    <div>🧹 Batch chores into 1–2 weekly slots</div>
-    <div>📱 Use Tue/Sun mornings & Sun nights for quick wins</div>
-  </div>
+<!-- ===== PHASE 1 ===== -->
+<div class="phase">📘 PHASE 1: THE FUNDAMENTALS</div>
 
-  <!-- STRATEGY SECTION -->
-  <div class="strategy-section">
-    <h2>📊 Internship Game Plan</h2>
-    <p class="subtitle">Your roadmap to landing that summer internship</p>
-    <div class="strat-tabs" id="stratTabs"></div>
-    <div id="stratPanels"></div>
-  </div>
+<h2>1. Variables & Data Types</h2>
 
-  <div class="footer">Sleep target: 12:30–1:00 AM → Wake: 8:00 AM (7+ hours) 💤</div>
-</div>
+<div class="real">🌍 Real-life: Variables are like labeled boxes in a warehouse. You give each box a name and store something inside.</div>
 
-<script>
-const schedule = [
-  { day:"Monday", emoji:"😤", tag:"Busy Day", tagBg:"#fee2e2", blocks:[
-    {time:"Whenever possible",task:"Quick Applications / Review Flashcards",type:"apps",note:"Even 20–30 min counts"}
-  ]},
-  { day:"Tuesday", emoji:"💼", tag:"Work Day (1–11 PM)", tagBg:"#ffedd5", blocks:[
-    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
-    {time:"9:00 – 10:30",task:"Assignments",type:"study"},
-    {time:"10:30 – 12:30",task:"Job Applications",type:"apps",note:"Tailor resumes, apply"},
-    {time:"1:00 – 11:00",task:"Work",type:"work"}
-  ]},
-  { day:"Wednesday", emoji:"🚀", tag:"Application Day", tagBg:"#dcfce7", blocks:[
-    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
-    {time:"9:00 – 12:00",task:"Job Applications",type:"apps",note:"Tailor resumes, cover letters, apply"},
-    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
-    {time:"1:00 – 3:00",task:"Networking",type:"network",note:"LinkedIn, recruiters, virtual events"},
-    {time:"3:00 – 5:30",task:"Assignments",type:"study"},
-    {time:"5:30 – 6:30",task:"Chores",type:"chores"},
-    {time:"Evening",task:"Rest / Social",type:"rest"}
-  ]},
-  { day:"Thursday", emoji:"😤", tag:"Busy Day", tagBg:"#fee2e2", blocks:[
-    {time:"Whenever possible",task:"Quick Applications / Review Flashcards",type:"apps",note:"Even 20–30 min counts"}
-  ]},
-  { day:"Friday", emoji:"💻", tag:"Interview Prep Day", tagBg:"#dbeafe", blocks:[
-    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
-    {time:"9:00 – 12:00",task:"Interview Prep",type:"prep",note:"LeetCode, system design, behavioral Qs"},
-    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
-    {time:"1:00 – 4:00",task:"Project Work",type:"project",note:"Build/improve portfolio projects"},
-    {time:"4:00 – 5:00",task:"Chores",type:"chores"},
-    {time:"Evening",task:"Free Time 🎉",type:"rest"}
-  ]},
-  { day:"Saturday", emoji:"⚡", tag:"Flex / Deep Work Day", tagBg:"#f3e8ff", blocks:[
-    {time:"8:00 – 9:00",task:"Wake Up + Morning Routine",type:"routine"},
-    {time:"9:00 – 12:00",task:"Interview Prep OR Project Work",type:"prep",note:"Whichever needs more attention"},
-    {time:"12:00 – 1:00",task:"Lunch Break",type:"rest"},
-    {time:"1:00 – 3:00",task:"Assignments (Catch up / Get ahead)",type:"study"},
-    {time:"3:00 – 4:00",task:"Chores",type:"chores"},
-    {time:"4:00 onwards",task:"Personal Time / Social",type:"rest"}
-  ]},
-  { day:"Sunday", emoji:"💼", tag:"Work Day (9 AM – 8 PM)", tagBg:"#ffedd5", blocks:[
-    {time:"8:00 – 8:45",task:"Wake Up + Morning Routine",type:"routine"},
-    {time:"9:00 – 8:00 PM",task:"Work",type:"work"},
-    {time:"9:00 – 10:30",task:"Interview Prep",type:"prep",note:"LeetCode or behavioral practice"},
-    {time:"10:30 – 12:00",task:"Job Applications / Follow-ups",type:"apps",note:"Apply or follow up with recruiters"},
-    {time:"12:00 →",task:"Wind down → Sleep by 1 AM",type:"routine"}
-  ]}
-];
+<h3>Declaring Variables</h3>
+<pre>
+// 'let' — value CAN change later (a reusable box)
+let age = 25;
+age = 26;   // ✅ allowed
 
-let selectedDay = null;
+// 'const' — value CANNOT change (a sealed box)
+const PI = 3.14159;
+// PI = 3.15;   // ❌ ERROR! Cannot reassign
 
-// Render day buttons
-const grid = document.getElementById('dayGrid');
-schedule.forEach((d, i) => {
-  const btn = document.createElement('button');
-  btn.className = 'day-btn';
-  btn.innerHTML = `<div class="emoji">${d.emoji}</div><div class="label">${d.day.slice(0,3)}</div>`;
-  btn.onclick = () => selectDay(i);
-  btn.id = 'dayBtn' + i;
-  grid.appendChild(btn);
-});
+// 'var' — old way, avoid in modern JS (function-scoped, not block-scoped)
+var name = "Alice";   // avoid using var
+</pre>
 
-function selectDay(i) {
-  if (selectedDay === i) { selectedDay = null; } else { selectedDay = i; }
-  document.querySelectorAll('.day-btn').forEach((b,j) => b.classList.toggle('active', j === selectedDay));
-  renderDayDetail();
+<div class="tip">💡 DSA Tip: In coding interviews, use <b>const</b> for values that don't change. Use <b>let</b> for loop counters and variables that update.</div>
+
+<h3>All 7 Data Types</h3>
+<pre>
+// 1. Number (integers and decimals are the SAME type)
+let integer = 42;
+let decimal = 3.14;
+let negative = -10;
+let infinity = Infinity;         // special value
+let notANumber = NaN;            // result of invalid math like 0/0
+
+// 2. String (text)
+let greeting = "Hello";
+let name = 'Alice';
+let template = `Hello, ${name}! You are ${age} years old.`;
+
+// 3. Boolean (true or false)
+let isLoggedIn = true;
+let hasPermission = false;
+
+// 4. Null (intentionally empty — YOU chose to make it empty)
+let selectedItem = null;
+
+// 5. Undefined (declared but never assigned — JS made it empty)
+let score;
+console.log(score);   // undefined
+
+// 6. BigInt (for very large integers)
+let bigNumber = 9007199254740991n;
+
+// 7. Symbol (unique identifier, rarely used in DSA)
+let id = Symbol("id");
+</pre>
+
+<h3>Type Checking & Conversion</h3>
+<pre>
+// typeof — check what type something is
+typeof 42            // "number"
+typeof "hello"       // "string"
+typeof true          // "boolean"
+typeof undefined     // "undefined"
+typeof null          // "object"   ← famous JS bug!
+typeof [1,2,3]       // "object"   ← arrays are objects
+
+// Type Conversion (CRITICAL for DSA — input parsing)
+let str = "42";
+let num = Number(str);             // 42
+let num2 = parseInt("42.9");       // 42 (truncates decimal)
+let num3 = parseFloat("42.9");     // 42.9
+let back = String(42);             // "42"
+let bool = Boolean(0);             // false (0, "", null, undefined, NaN → falsy)
+let bool2 = Boolean("hello");      // true (non-empty string → truthy)
+</pre>
+
+<div class="warn">⚠️ Trap: <b>"5" + 3</b> gives <b>"53"</b> (string concatenation, NOT addition!). Use <b>+"5" + 3</b> to get <b>8</b>.</div>
+
+<!-- ===== 2. Operators ===== -->
+<h2>2. Operators</h2>
+
+<h3>Arithmetic Operators</h3>
+<pre>
+let a = 10, b = 3;
+
+a + b     // 13   (addition)
+a - b     // 7    (subtraction)
+a * b     // 30   (multiplication)
+a / b     // 3.333...  (division — always returns float!)
+a % b     // 1    (modulo/remainder — VERY useful in DSA)
+a ** b    // 1000 (exponentiation: 10³)
+</pre>
+
+<div class="tip">💡 DSA Tip — Modulo uses: Check even/odd → <b>n % 2 === 0</b> | Wrap arrays → <b>index % arr.length</b> | Last digit → <b>123 % 10 = 3</b></div>
+
+<h3>Math Object (DSA Essentials)</h3>
+<pre>
+Math.floor(4.7)      // 4    (round DOWN)
+Math.ceil(4.2)       // 5    (round UP)
+Math.round(4.5)      // 5    (round to nearest)
+Math.trunc(4.7)      // 4    (remove decimal)
+Math.abs(-5)         // 5    (absolute value)
+Math.max(1, 5, 3)    // 5
+Math.min(1, 5, 3)    // 1
+Math.sqrt(16)        // 4
+Math.log2(8)         // 3    (useful for binary problems)
+Math.pow(2, 10)      // 1024
+
+// Integer division (JS doesn't have it, use Math.floor)
+Math.floor(10 / 3)   // 3   (not 3.333)
+</pre>
+
+<h3>Comparison Operators</h3>
+<pre>
+5 == "5"      // true   (loose equality — converts types, AVOID!)
+5 === "5"     // false  (strict equality — no conversion, USE THIS!)
+5 !== "5"     // true   (strict inequality, USE THIS)
+5 > 3         // true
+5 >= 5        // true
+</pre>
+
+<h3>Logical Operators</h3>
+<pre>
+true && false    // false  (AND — both must be true)
+true || false    // true   (OR — at least one true)
+!true            // false  (NOT — flips value)
+
+// Short-circuit (safe access in DSA)
+let arr = null;
+let len = arr && arr.length;      // null (doesn't crash)
+let val = undefined ?? "default"; // "default" (nullish coalescing)
+</pre>
+
+<h3>Bitwise Operators (Advanced DSA)</h3>
+<pre>
+5 & 3      // 1    (AND:  101 & 011 = 001)
+5 | 3      // 7    (OR:   101 | 011 = 111)
+5 ^ 3      // 6    (XOR:  101 ^ 011 = 110)
+~5         // -6   (NOT:  flips all bits)
+5 << 1     // 10   (left shift:  multiply by 2)
+5 >> 1     // 2    (right shift: divide by 2, floor)
+
+// DSA USES:
+// XOR to find unique:   a ^ a = 0,   a ^ 0 = a
+// Power of 2 check:     (n & (n - 1)) === 0
+// Swap without temp:    a ^= b; b ^= a; a ^= b;
+</pre>
+
+<!-- ===== 3. Control Flow ===== -->
+<h2>3. Control Flow</h2>
+
+<pre>
+let score = 85;
+
+if (score >= 90) {
+    console.log("Grade A");
+} else if (score >= 80) {
+    console.log("Grade B");    // ← this runs
+} else if (score >= 70) {
+    console.log("Grade C");
+} else {
+    console.log("Grade F");
 }
 
-function renderDayDetail() {
-  const container = document.getElementById('dayDetails');
-  if (selectedDay === null) { container.innerHTML = ''; return; }
-  const d = schedule[selectedDay];
-  let html = `<div class="day-detail active">
-    <div class="day-header">
-      <span class="emoji">${d.emoji}</span>
-      <div><h2>${d.day}</h2><span class="day-tag" style="background:${d.tagBg}">${d.tag}</span></div>
-    </div>`;
-  d.blocks.forEach(b => {
-    const cls = b.type === 'work' ? ' work' : b.type === 'rest' ? ' rest' : '';
-    html += `<div class="block${cls}">
-      <div class="block-time">${b.time}</div>
-      <div><div class="block-task">${b.task}</div>${b.note ? `<div class="block-note">${b.note}</div>` : ''}</div>
-    </div>`;
-  });
-  html += '</div>';
-  container.innerHTML = html;
+// Ternary operator (shorthand if-else)
+let grade = score >= 90 ? "A" : score >= 80 ? "B" : "C";
+
+// Switch statement
+let day = "Monday";
+switch (day) {
+    case "Monday": case "Tuesday": case "Wednesday":
+        console.log("Weekday");
+        break;
+    case "Saturday": case "Sunday":
+        console.log("Weekend");
+        break;
+    default:
+        console.log("Invalid");
+}
+</pre>
+
+<!-- ===== 4. Loops ===== -->
+<h2>4. Loops (THE BACKBONE OF DSA)</h2>
+
+<div class="real">🌍 Real-life: A <b>for loop</b> is like checking each locker in a hallway. A <b>while loop</b> is like eating chips — keep going until the bag is empty.</div>
+
+<h3>For Loop</h3>
+<pre>
+// Basic for loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);    // 0, 1, 2, 3, 4
 }
 
-function toggleTips() {
-  const box = document.getElementById('tipsBox');
-  const btn = document.getElementById('tipsBtn');
-  const active = box.classList.toggle('active');
-  btn.classList.toggle('active', active);
-  btn.textContent = active ? '💡 Hide Tips ▲' : '💡 Show Pro Tips ▼';
+// Counting backwards
+for (let i = 10; i >= 0; i--) {
+    console.log(i);    // 10, 9, 8, ... 0
 }
 
-// Strategy tabs
-const stratTabs = [
-  {key:"numbers",label:"🎯 Targets"},
-  {key:"weekly",label:"📅 Weekly Split"},
-  {key:"mix",label:"🎰 Application Mix"},
-  {key:"timeline",label:"📆 Timeline"},
-  {key:"platforms",label:"🌐 Where to Apply"}
-];
+// Step by 2
+for (let i = 0; i < 10; i += 2) {
+    console.log(i);    // 0, 2, 4, 6, 8
+}
+</pre>
 
-let activeStrat = "numbers";
-const tabsEl = document.getElementById('stratTabs');
-stratTabs.forEach(t => {
-  const btn = document.createElement('button');
-  btn.className = 'strat-tab' + (t.key === activeStrat ? ' active' : '');
-  btn.textContent = t.label;
-  btn.id = 'stab_' + t.key;
-  btn.onclick = () => { activeStrat = t.key; renderStrategy(); };
-  tabsEl.appendChild(btn);
-});
+<h3>Nested Loops (for matrix/2D problems)</h3>
+<div class="real">🌍 Real-life: Going through every seat in a theater — row by row, seat by seat.</div>
+<pre>
+for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+        console.log(`Row ${row}, Col ${col}`);
+    }
+}
+// Time complexity: O(rows × cols) = O(n × m)
+</pre>
 
-function renderStrategy() {
-  document.querySelectorAll('.strat-tab').forEach(b => b.classList.toggle('active', b.id === 'stab_' + activeStrat));
-  const panel = document.getElementById('stratPanels');
-  let h = '';
+<h3>While & Do...While</h3>
+<pre>
+// While — when you DON'T know iterations in advance
+let n = 12345;
+let digitCount = 0;
+while (n > 0) {
+    n = Math.floor(n / 10);    // remove last digit
+    digitCount++;
+}
+console.log(digitCount);    // 5
 
-  if (activeStrat === 'numbers') {
-    const nums = [
-      {label:"Applications / Week",value:"15–25",icon:"📝",detail:"Quality > quantity, but you need volume too"},
-      {label:"Total by Summer",value:"150–300+",icon:"🎯",detail:"~12 weeks of grinding (Mar–May)"},
-      {label:"Expected Callbacks",value:"5–10%",icon:"📞",detail:"So 15–30 callbacks from 300 apps"},
-      {label:"LeetCode / Week",value:"5–8",icon:"🧠",detail:"Focus on Medium, patterns > random"},
-      {label:"Networking Messages / Week",value:"5–10",icon:"🤝",detail:"LinkedIn cold outreach + referrals"},
-      {label:"Projects Active",value:"1–2",icon:"🛠️",detail:"Keep portfolio fresh & talking points ready"}
-    ];
-    h = '<div class="num-grid">';
-    nums.forEach(n => {
-      h += `<div class="num-card"><div class="icon">${n.icon}</div><div class="value">${n.value}</div><div class="label">${n.label}</div><div class="detail">${n.detail}</div></div>`;
-    });
-    h += '</div>';
-  }
+// Do...While — runs at least ONCE
+let input;
+do {
+    input = Math.floor(Math.random() * 10);
+} while (input !== 7);
+</pre>
 
-  if (activeStrat === 'weekly') {
-    const rows = [
-      {day:"Tue Morning",apps:"2–3",prep:"—",project:"—",network:"—",other:"Assignments"},
-      {day:"Wednesday",apps:"6–10",prep:"—",project:"—",network:"5–10 msgs",other:"Assignments"},
-      {day:"Friday",apps:"—",prep:"2–3 LC",project:"3 hrs",network:"—",other:"—"},
-      {day:"Saturday",apps:"3–5",prep:"2–3 LC",project:"Flex",network:"—",other:"Assignments"},
-      {day:"Sun Night",apps:"2–3",prep:"1–2 LC",project:"—",network:"Follow-ups",other:"—"},
-      {day:"TOTAL",apps:"15–25",prep:"5–8 LC",project:"3–6 hrs",network:"5–10",other:"—"}
-    ];
-    h = '<div style="overflow-x:auto"><table><thead><tr><th>Day</th><th>Apps</th><th>LeetCode</th><th>Project</th><th>Network</th><th>Other</th></tr></thead><tbody>';
-    rows.forEach(r => {
-      const cls = r.day === 'TOTAL' ? ' class="total-row"' : '';
-      h += `<tr${cls}><td>${r.day}</td><td class="td-apps">${r.apps}</td><td class="td-prep">${r.prep}</td><td class="td-project">${r.project}</td><td class="td-network">${r.network}</td><td class="td-other">${r.other}</td></tr>`;
-    });
-    h += '</tbody></table></div>';
-  }
-
-  if (activeStrat === 'mix') {
-    const items = [
-      {cat:"Dream Companies",pct:20,desc:"FAANG, top tech — long shot but worth it",color:"#8b5cf6"},
-      {cat:"Strong Match",pct:40,desc:"Mid-size tech, companies matching your stack",color:"#3b82f6"},
-      {cat:"Safety Net",pct:25,desc:"Startups, smaller companies, local firms",color:"#10b981"},
-      {cat:"Wild Cards",pct:15,desc:"Non-tech companies with SWE roles, gov, consulting",color:"#f59e0b"}
-    ];
-    items.forEach(it => {
-      h += `<div class="mix-item"><div class="mix-bar" style="width:${it.pct*2.5}px;background:${it.color}">${it.pct}%</div><div><div class="mix-label">${it.cat}</div><div class="mix-desc">${it.desc}</div></div></div>`;
-    });
-    h += '<div class="info-box info-yellow">💡 <strong>Key insight:</strong> Don\'t put all eggs in one basket. If you apply to 20/week, that\'s ~4 dream, 8 strong match, 5 safety, 3 wild cards.</div>';
-  }
-
-  if (activeStrat === 'timeline') {
-    const tl = [
-      {month:"March",focus:"Heavy Applying",tasks:"Apply aggressively, fix resume, start LeetCode routine",intensity:95},
-      {month:"April",focus:"Apply + Interview Prep",tasks:"Keep applying, ramp up interview prep as callbacks come",intensity:85},
-      {month:"May",focus:"Interviews + Last Push",tasks:"Focus on interviews, still apply to late-posting companies",intensity:75}
-    ];
-    tl.forEach(t => {
-      h += `<div class="timeline-card"><div class="timeline-top"><span class="timeline-month">${t.month}</span><span class="timeline-focus">${t.focus}</span></div><div class="timeline-bar"><div class="timeline-fill" style="width:${t.intensity}%"></div></div><div class="timeline-tasks">${t.tasks}</div></div>`;
-    });
-    h += '<div class="info-box info-red">⚠️ <strong>It\'s March already — peak hiring season is NOW.</strong> Many summer positions fill by April. Start today, not tomorrow.</div>';
-  }
-
-  if (activeStrat === 'platforms') {
-    const pl = [
-      {name:"LinkedIn",priority:"🔥 High",note:"Easy Apply + networking combo"},
-      {name:"Company Career Pages",priority:"🔥 High",note:"Direct apps often get more attention"},
-      {name:"Handshake",priority:"🔥 High",note:"NEU-specific postings, use Khoury network"},
-      {name:"Indeed / Glassdoor",priority:"⚡ Medium",note:"Cast a wide net"},
-      {name:"GitHub Jobs / Wellfound",priority:"⚡ Medium",note:"Startup-focused roles"},
-      {name:"Referrals",priority:"🔥🔥 Highest",note:"Ask classmates, professors, alumni — #1 way in"}
-    ];
-    pl.forEach(p => {
-      h += `<div class="platform-item"><div><div class="platform-name">${p.name}</div><div class="platform-note">${p.note}</div></div><span class="platform-priority">${p.priority}</span></div>`;
-    });
-    h += '<div class="info-box info-green">🔑 <strong>Pro tip:</strong> Referrals have a 5–10x higher callback rate. Tap into Northeastern\'s co-op network and alumni on LinkedIn.</div>';
-  }
-
-  panel.innerHTML = h;
+<h3>For...of and For...in</h3>
+<pre>
+// for...of — iterate VALUES (arrays, strings, Maps, Sets)
+let fruits = ["apple", "banana", "cherry"];
+for (let fruit of fruits) {
+    console.log(fruit);    // "apple", "banana", "cherry"
 }
 
-renderStrategy();
-</script>
+// Iterate string character by character (common in DSA!)
+for (let char of "hello") {
+    console.log(char);     // "h", "e", "l", "l", "o"
+}
+
+// for...in — iterate KEYS (objects)
+let person = { name: "Alice", age: 25 };
+for (let key in person) {
+    console.log(`${key}: ${person[key]}`);
+}
+</pre>
+
+<h3>Loop Control — break, continue, labels</h3>
+<pre>
+// break — exit the loop entirely
+for (let i = 0; i < 100; i++) {
+    if (i === 5) break;
+    console.log(i);        // 0, 1, 2, 3, 4
+}
+
+// continue — skip current iteration
+for (let i = 0; i < 5; i++) {
+    if (i === 2) continue;
+    console.log(i);        // 0, 1, 3, 4
+}
+
+// Labeled loops (break out of NESTED loops)
+outer: for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) break outer;
+        console.log(i, j);
+    }
+}
+</pre>
+
+<!-- ===== PHASE 2 ===== -->
+<div class="phase">📗 PHASE 2: FUNCTIONS (THE HEART OF DSA)</div>
+
+<h2>5. Functions — All Forms</h2>
+
+<h3>Function Declaration vs Expression vs Arrow</h3>
+<pre>
+// Function Declaration — hoisted (can call before it's defined)
+function add(a, b) {
+    return a + b;
+}
+
+// Function Expression — NOT hoisted
+const multiply = function(a, b) {
+    return a * b;
+};
+
+// Arrow Functions (ES6) — MOST USED IN DSA
+const subtract = (a, b) => a - b;           // implicit return
+const square = x => x * x;                  // single param: no parens
+const greet = () => "Hello!";               // no params: empty parens
+const divide = (a, b) => {                  // multi-line: needs {} & return
+    if (b === 0) return Infinity;
+    return a / b;
+};
+</pre>
+
+<h3>Default & Rest Parameters</h3>
+<pre>
+// Default parameters
+function power(base, exponent = 2) {
+    return base ** exponent;
+}
+power(5);       // 25  (5²)
+power(5, 3);    // 125 (5³)
+
+// Rest parameters (...) — variable number of arguments
+function sum(...numbers) {
+    let total = 0;
+    for (let num of numbers) total += num;
+    return total;
+}
+sum(1, 2, 3, 4, 5);   // 15
+</pre>
+
+<!-- ===== 6. Scope & Closures ===== -->
+<h2>6. Scope & Closures</h2>
+
+<div class="real">🌍 Real-life: <b>Scope</b> is like a safe inside a room inside a building. You can access things from outer rooms, but not inner ones.</div>
+
+<pre>
+let global = "I'm everywhere";           // global scope
+
+function outer() {
+    let outerVar = "I'm in outer";       // function scope
+
+    if (true) {
+        let blockVar = "Block only";     // block scope
+        console.log(global);             // ✅ accessible
+        console.log(outerVar);           // ✅ accessible
+        console.log(blockVar);           // ✅ accessible
+    }
+    // console.log(blockVar);            // ❌ ERROR!
+}
+</pre>
+
+<div class="real">🌍 Real-life: <b>Closure</b> — Imagine you leave a room but take a photo of the whiteboard. You still have access to that info even though you're gone.</div>
+
+<pre>
+// A closure "remembers" variables from its outer scope
+function createCounter() {
+    let count = 0;     // this variable is "closed over"
+    return {
+        increment: () => ++count,
+        decrement: () => --count,
+        getCount:  () => count
+    };
+}
+
+const counter = createCounter();
+counter.increment();   // 1
+counter.increment();   // 2
+counter.getCount();    // 2
+</pre>
+
+<h3>Memoization (DSA Closure Pattern)</h3>
+<pre>
+function memoize(fn) {
+    const cache = {};    // closure keeps this alive across calls
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (key in cache) return cache[key];
+        cache[key] = fn(...args);
+        return cache[key];
+    };
+}
+
+const expensiveAdd = memoize((a, b) => a + b);
+expensiveAdd(1, 2);   // computes: 3
+expensiveAdd(1, 2);   // cached:   3
+</pre>
+
+<!-- ===== 7. Callbacks ===== -->
+<h2>7. Callbacks & Higher-Order Functions</h2>
+
+<div class="real">🌍 Real-life: You give instructions (callback) to a delivery person (higher-order function). They execute your instructions at the right time.</div>
+
+<pre>
+function operate(a, b, operation) {
+    return operation(a, b);
+}
+operate(5, 3, (a, b) => a + b);    // 8
+operate(5, 3, (a, b) => a * b);    // 15
+
+// DSA USE: Custom sort comparators
+let nums = [10, 1, 21, 2];
+nums.sort((a, b) => a - b);    // ascending:  [1, 2, 10, 21]
+nums.sort((a, b) => b - a);    // descending: [21, 10, 2, 1]
+</pre>
+
+<!-- ===== PHASE 3 ===== -->
+<div class="phase">📙 PHASE 3: DATA STRUCTURES IN JAVASCRIPT</div>
+
+<h2>8. Arrays (MOST IMPORTANT DS FOR DSA)</h2>
+
+<h3>Creation</h3>
+<pre>
+let arr1 = [1, 2, 3, 4, 5];
+let arr2 = new Array(5).fill(0);                           // [0, 0, 0, 0, 0]
+let arr3 = Array.from({length: 5}, (_, i) => i * 2);      // [0, 2, 4, 6, 8]
+
+// 2D Array (Matrix) — CORRECT way
+let matrix = Array.from({length: 3}, () => new Array(4).fill(0));
+// [[0,0,0,0], [0,0,0,0], [0,0,0,0]]
+</pre>
+
+<div class="warn">⚠️ Trap: DON'T do <b>new Array(3).fill(new Array(4).fill(0))</b> — all rows share the SAME reference! Changing one row changes all.</div>
+
+<h3>Adding & Removing Elements</h3>
+<pre>
+let arr = [10, 20, 30, 40, 50];
+
+// ✅ End of array — O(1)
+arr.push(60);         // add to end     → [10,20,30,40,50,60]
+arr.pop();            // remove from end → [10,20,30,40,50]   returns 60
+
+// ⚠️ Start of array — O(n) because everything shifts!
+arr.unshift(5);       // add to front    → [5,10,20,30,40,50]
+arr.shift();          // remove from front → [10,20,30,40,50]
+
+// Middle — splice(startIndex, deleteCount, ...items)
+arr.splice(2, 1);            // remove 1 at index 2
+arr.splice(2, 0, 35);        // insert 35 at index 2
+arr.splice(1, 2, 25, 30);    // replace 2 items at index 1
+</pre>
+
+<h3>Searching</h3>
+<pre>
+let items = [10, 20, 30, 20, 40];
+
+items.indexOf(20);             // 1    (first occurrence, -1 if not found)
+items.lastIndexOf(20);         // 3    (last occurrence)
+items.includes(30);            // true
+items.find(x => x > 25);      // 30   (first element matching condition)
+items.findIndex(x => x > 25); // 2    (index of first match)
+</pre>
+
+<h3>MAP — transform each element, return NEW array</h3>
+<div class="real">🌍 Real-life: A factory assembly line — each item gets processed the same way.</div>
+<pre>
+let nums = [1, 2, 3, 4, 5];
+let doubled = nums.map(x => x * 2);           // [2, 4, 6, 8, 10]
+let strings = nums.map(x => String(x));        // ["1","2","3","4","5"]
+</pre>
+
+<h3>FILTER — keep elements that pass a test</h3>
+<div class="real">🌍 Real-life: A bouncer at a club — only lets certain people in.</div>
+<pre>
+let evens = nums.filter(x => x % 2 === 0);    // [2, 4]
+let big = nums.filter(x => x > 3);            // [4, 5]
+</pre>
+
+<h3>REDUCE — accumulate into a single value</h3>
+<div class="real">🌍 Real-life: A snowball rolling downhill, getting bigger with each roll.</div>
+<pre>
+let sum = nums.reduce((acc, curr) => acc + curr, 0);               // 15
+let max = nums.reduce((a, b) => Math.max(a, b), -Infinity);       // 5
+let product = nums.reduce((acc, curr) => acc * curr, 1);           // 120
+
+// Build frequency map using reduce (VERY common in DSA)
+let freq = [..."abracadabra"].reduce((map, char) => {
+    map[char] = (map[char] || 0) + 1;
+    return map;
+}, {});
+// { a: 5, b: 2, r: 2, c: 1, d: 1 }
+</pre>
+
+<h3>SORT — sorts IN PLACE</h3>
+<pre>
+let arr2 = [3, 1, 4, 1, 5, 9];
+arr2.sort((a, b) => a - b);   // ascending:  [1, 1, 3, 4, 5, 9]
+arr2.sort((a, b) => b - a);   // descending: [9, 5, 4, 3, 1, 1]
+</pre>
+
+<div class="warn">⚠️ Trap: Default <b>.sort()</b> is LEXICOGRAPHIC: <b>[10, 9, 80].sort()</b> gives <b>[10, 80, 9]</b> — WRONG for numbers! Always pass a comparator.</div>
+
+<h3>Other Essential Methods</h3>
+<pre>
+// some & every
+nums.some(x => x > 4);     // true   (at least one passes)
+nums.every(x => x > 0);    // true   (ALL pass)
+
+// slice — extract WITHOUT modifying original
+let orig = [1, 2, 3, 4, 5];
+orig.slice(1, 3);      // [2, 3]     (from 1 to 3, exclusive)
+orig.slice(-2);         // [4, 5]     (last 2 elements)
+orig.slice();           // [1,2,3,4,5]  (shallow copy!)
+
+// spread & concat — combine arrays
+let merged = [...[1,2], ...[3,4]];    // [1, 2, 3, 4]
+
+// flat — flatten nested arrays
+[[1,2],[3,[4,5]]].flat(Infinity);     // [1, 2, 3, 4, 5]
+
+// join — array to string
+[1, 2, 3].join(" -> ");    // "1 -> 2 -> 3"
+
+// reverse — reverses IN PLACE
+[1, 2, 3].reverse();       // [3, 2, 1]
+</pre>
+
+<!-- ===== 9. Strings ===== -->
+<h2>9. Strings (CRITICAL FOR DSA)</h2>
+
+<div class="tip">💡 DSA Tip: Strings are <b>IMMUTABLE</b> in JavaScript — every operation creates a NEW string.</div>
+
+<pre>
+let str = "Hello, World!";
+
+// --- ACCESS ---
+str.length           // 13
+str[0]               // "H"
+str[str.length-1]    // "!"
+
+// --- SEARCHING ---
+str.indexOf("World")        // 7   (-1 if not found)
+str.includes("World")       // true
+str.startsWith("Hello")     // true
+str.endsWith("!")            // true
+
+// --- EXTRACTING ---
+str.slice(0, 5)       // "Hello"
+str.slice(7)          // "World!"
+str.slice(-6)         // "orld!"
+
+// --- MODIFYING (returns new string) ---
+str.toUpperCase()              // "HELLO, WORLD!"
+str.toLowerCase()              // "hello, world!"
+str.trim()                     // remove whitespace both ends
+str.replace("World", "JS")    // "Hello, JS!"
+str.repeat(3)                  // repeats 3 times
+
+// --- SPLITTING & JOINING ---
+"a,b,c".split(",")            // ["a", "b", "c"]
+"hello".split("")             // ["h", "e", "l", "l", "o"]
+
+// --- CHARACTER CODES (for letter math in DSA) ---
+"A".charCodeAt(0)              // 65
+"a".charCodeAt(0)              // 97
+String.fromCharCode(65)        // "A"
+
+// Convert 'a'-'z' to 0-25:   char.charCodeAt(0) - 97
+// Convert 0-25 to 'a'-'z':   String.fromCharCode(num + 97)
+
+// --- REVERSE A STRING ---
+let reversed = [...str].reverse().join("");
+</pre>
+
+<!-- ===== 10. Objects, Map, Set ===== -->
+<h2>10. Objects, Map & Set</h2>
+
+<h3>Plain Objects (as hash maps)</h3>
+<div class="real">🌍 Real-life: A dictionary — look up a word (key) to find its definition (value).</div>
+<pre>
+let obj = {};
+obj["name"] = "Alice";     // bracket notation
+obj.age = 25;              // dot notation
+
+"name" in obj              // true (check if key exists)
+delete obj.age;            // remove a key
+
+Object.keys(obj)           // ["name"]
+Object.values(obj)         // ["Alice"]
+Object.entries(obj)        // [["name","Alice"]]
+
+// Frequency Counter Pattern (MOST COMMON DSA USE)
+function charFrequency(str) {
+    const freq = {};
+    for (let char of str) {
+        freq[char] = (freq[char] || 0) + 1;
+    }
+    return freq;
+}
+charFrequency("hello");    // { h:1, e:1, l:2, o:1 }
+</pre>
+
+<h3>Map (better hash map)</h3>
+<div class="real">🌍 Real-life: A filing cabinet with labeled drawers.</div>
+<pre>
+const map = new Map();
+
+map.set("name", "Alice");      // set key-value
+map.set(42, "number key");     // keys can be ANY type!
+map.get("name");               // "Alice"
+map.has("name");               // true
+map.delete("name");            // remove
+map.size;                      // property (not method)
+
+// Iterate (maintains insertion order!)
+for (let [key, value] of map) {
+    console.log(`${key} => ${value}`);
+}
+</pre>
+
+<div class="tip">💡 DSA Tip: Why Map over Object? Keys can be any type • <b>.size</b> property • Better perf for frequent add/delete • Guaranteed insertion order.</div>
+
+<h3>Set (unique values only)</h3>
+<div class="real">🌍 Real-life: A guest list where each name appears only once.</div>
+<pre>
+const set = new Set();
+set.add(1);  set.add(2);  set.add(2);   // 2 is ignored
+set.has(2);           // true
+set.delete(2);        // remove
+set.size;             // 1
+
+// Remove duplicates from array (ONE-LINER)
+let unique = [...new Set([1, 2, 2, 3, 3])];   // [1, 2, 3]
+
+// Set operations
+let A = new Set([1,2,3,4]),  B = new Set([3,4,5,6]);
+let union        = new Set([...A, ...B]);                   // {1,2,3,4,5,6}
+let intersection = new Set([...A].filter(x => B.has(x)));   // {3,4}
+let difference   = new Set([...A].filter(x => !B.has(x)));  // {1,2}
+</pre>
+
+<!-- ===== 11. DSA Data Structures ===== -->
+<h2>11. DSA-Specific Data Structure Implementations</h2>
+
+<h3>Stack (LIFO: Last In, First Out)</h3>
+<div class="real">🌍 Real-life: Stack of plates — add and remove from the top.</div>
+<pre>
+class Stack {
+    constructor() { this.items = []; }
+    push(val)  { this.items.push(val); }
+    pop()      { return this.items.pop(); }
+    peek()     { return this.items[this.items.length - 1]; }
+    isEmpty()  { return this.items.length === 0; }
+    size()     { return this.items.length; }
+}
+</pre>
+
+<p><b>DSA Example — Valid Parentheses:</b></p>
+<pre>
+function isValid(s) {
+    const stack = [];
+    const map = { ")": "(", "]": "[", "}": "{" };
+    for (let char of s) {
+        if ("({[".includes(char)) {
+            stack.push(char);
+        } else {
+            if (stack.pop() !== map[char]) return false;
+        }
+    }
+    return stack.length === 0;
+}
+</pre>
+
+<h3>Queue (FIFO: First In, First Out)</h3>
+<div class="real">🌍 Real-life: Line at a ticket counter — first in line gets served first.</div>
+<pre>
+// Optimized Queue — O(1) enqueue and dequeue
+class Queue {
+    constructor() { this.items = {}; this.head = 0; this.tail = 0; }
+    enqueue(val) { this.items[this.tail++] = val; }
+    dequeue() {
+        if (this.isEmpty()) return undefined;
+        const val = this.items[this.head];
+        delete this.items[this.head++];
+        return val;
+    }
+    front()   { return this.items[this.head]; }
+    isEmpty() { return this.tail === this.head; }
+    size()    { return this.tail - this.head; }
+}
+</pre>
+
+<h3>Linked List</h3>
+<div class="real">🌍 Real-life: A treasure hunt — each clue points to the next location.</div>
+<pre>
+class ListNode {
+    constructor(val, next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}
+
+// Classic DSA: Reverse a Linked List
+function reverseList(head) {
+    let prev = null, curr = head;
+    while (curr) {
+        let next = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}
+</pre>
+
+<h3>Binary Tree</h3>
+<div class="real">🌍 Real-life: Family tree — each person has at most two children.</div>
+<pre>
+class TreeNode {
+    constructor(val, left = null, right = null) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+// In-order (Left → Root → Right) — sorted order for BST
+function inorder(root, result = []) {
+    if (!root) return result;
+    inorder(root.left, result);
+    result.push(root.val);
+    inorder(root.right, result);
+    return result;
+}
+
+// Pre-order (Root → Left → Right)
+function preorder(root, result = []) {
+    if (!root) return result;
+    result.push(root.val);
+    preorder(root.left, result);
+    preorder(root.right, result);
+    return result;
+}
+
+// Post-order (Left → Right → Root)
+function postorder(root, result = []) {
+    if (!root) return result;
+    postorder(root.left, result);
+    postorder(root.right, result);
+    result.push(root.val);
+    return result;
+}
+
+// Level-order (BFS)
+function levelOrder(root) {
+    if (!root) return [];
+    const result = [], queue = [root];
+    while (queue.length) {
+        const level = [], size = queue.length;
+        for (let i = 0; i < size; i++) {
+            const node = queue.shift();
+            level.push(node.val);
+            if (node.left)  queue.push(node.left);
+            if (node.right) queue.push(node.right);
+        }
+        result.push(level);
+    }
+    return result;
+}
+</pre>
+
+<h3>Min Heap (Priority Queue)</h3>
+<div class="real">🌍 Real-life: Hospital ER — most critical patients are seen first.</div>
+<pre>
+class MinHeap {
+    constructor()  { this.heap = []; }
+    parent(i)      { return Math.floor((i - 1) / 2); }
+    leftChild(i)   { return 2 * i + 1; }
+    rightChild(i)  { return 2 * i + 2; }
+    swap(i, j)     { [this.heap[i], this.heap[j]] = [this.heap[j], this.heap[i]]; }
+    size()         { return this.heap.length; }
+    peek()         { return this.heap[0]; }
+
+    push(val) {
+        this.heap.push(val);
+        let i = this.heap.length - 1;
+        while (i > 0 && this.heap[i] < this.heap[this.parent(i)]) {
+            this.swap(i, this.parent(i));
+            i = this.parent(i);
+        }
+    }
+
+    pop() {
+        if (!this.heap.length) return undefined;
+        const min = this.heap[0];
+        const last = this.heap.pop();
+        if (this.heap.length > 0) {
+            this.heap[0] = last;
+            this._heapifyDown(0);
+        }
+        return min;
+    }
+
+    _heapifyDown(i) {
+        let smallest = i;
+        const l = this.leftChild(i), r = this.rightChild(i);
+        if (l < this.heap.length && this.heap[l] < this.heap[smallest]) smallest = l;
+        if (r < this.heap.length && this.heap[r] < this.heap[smallest]) smallest = r;
+        if (smallest !== i) {
+            this.swap(i, smallest);
+            this._heapifyDown(smallest);
+        }
+    }
+}
+</pre>
+
+<h3>Graph (Adjacency List) + BFS/DFS</h3>
+<div class="real">🌍 Real-life: Social network — people (nodes) connected by friendships (edges).</div>
+<pre>
+class Graph {
+    constructor(directed = false) {
+        this.adjList = new Map();
+        this.directed = directed;
+    }
+    addVertex(v) {
+        if (!this.adjList.has(v)) this.adjList.set(v, []);
+    }
+    addEdge(v1, v2) {
+        this.addVertex(v1); this.addVertex(v2);
+        this.adjList.get(v1).push(v2);
+        if (!this.directed) this.adjList.get(v2).push(v1);
+    }
+    bfs(start) {
+        const visited = new Set([start]), queue = [start], result = [];
+        while (queue.length) {
+            const node = queue.shift();
+            result.push(node);
+            for (let neighbor of this.adjList.get(node)) {
+                if (!visited.has(neighbor)) {
+                    visited.add(neighbor);
+                    queue.push(neighbor);
+                }
+            }
+        }
+        return result;
+    }
+    dfs(start) {
+        const visited = new Set(), result = [];
+        const traverse = (node) => {
+            visited.add(node);
+            result.push(node);
+            for (let n of this.adjList.get(node))
+                if (!visited.has(n)) traverse(n);
+        };
+        traverse(start);
+        return result;
+    }
+}
+</pre>
+
+<h3>Trie (Prefix Tree)</h3>
+<div class="real">🌍 Real-life: Autocomplete on your phone keyboard.</div>
+<pre>
+class TrieNode {
+    constructor() { this.children = {}; this.isEnd = false; }
+}
+
+class Trie {
+    constructor() { this.root = new TrieNode(); }
+
+    insert(word) {
+        let node = this.root;
+        for (let c of word) {
+            if (!node.children[c]) node.children[c] = new TrieNode();
+            node = node.children[c];
+        }
+        node.isEnd = true;
+    }
+
+    search(word) {
+        let node = this._traverse(word);
+        return node !== null && node.isEnd;
+    }
+
+    startsWith(prefix) { return this._traverse(prefix) !== null; }
+
+    _traverse(str) {
+        let node = this.root;
+        for (let c of str) {
+            if (!node.children[c]) return null;
+            node = node.children[c];
+        }
+        return node;
+    }
+}
+</pre>
+
+<!-- ===== PHASE 4 ===== -->
+<div class="phase">📕 PHASE 4: ADVANCED — DSA ALGORITHM PATTERNS</div>
+
+<h2>12. Destructuring & Spread/Rest</h2>
+<pre>
+// Array destructuring
+let [a, b, c] = [1, 2, 3];         // a=1, b=2, c=3
+let [first, ...rest] = [1,2,3,4];  // first=1, rest=[2,3,4]
+let [x, , z] = [1, 2, 3];          // skip: x=1, z=3
+
+// SWAP without temp (VERY common in DSA)
+let m = 1, n = 2;
+[m, n] = [n, m];   // m=2, n=1
+
+// Object destructuring
+let { name, age, city = "Unknown" } = { name: "Alice", age: 25 };
+
+// Spread operator
+let copy = [...arr1];                  // shallow copy array
+let merged = [...arr1, ...arr2];       // combine arrays
+Math.max(...[1, 5, 3]);               // 5
+</pre>
+
+<h2>13. Recursion (ESSENTIAL FOR DSA)</h2>
+
+<div class="real">🌍 Real-life: Russian nesting dolls — open one, find a smaller one inside, keep going until the smallest (base case).</div>
+
+<pre>
+// Factorial: n! = n × (n-1) × ... × 1
+function factorial(n) {
+    if (n <= 1) return 1;             // base case
+    return n * factorial(n - 1);      // recursive case
+}
+
+// Fibonacci with memoization — O(n)
+function fibMemo(n, memo = {}) {
+    if (n in memo) return memo[n];
+    if (n <= 1) return n;
+    memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
+    return memo[n];
+}
+</pre>
+
+<h3>Backtracking — Subsets & Permutations</h3>
+<div class="real">🌍 Real-life: Solving a maze — try a path, hit a wall, go back, try another.</div>
+<pre>
+// Generate all subsets of [1, 2, 3]
+function subsets(nums) {
+    const result = [];
+    function bt(start, current) {
+        result.push([...current]);           // push a COPY
+        for (let i = start; i < nums.length; i++) {
+            current.push(nums[i]);           // choose
+            bt(i + 1, current);              // explore
+            current.pop();                   // un-choose (backtrack)
+        }
+    }
+    bt(0, []);
+    return result;
+}
+// → [[], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]]
+
+// Permutations
+function permutations(nums) {
+    const result = [];
+    function bt(current, remaining) {
+        if (remaining.length === 0) {
+            result.push([...current]);
+            return;
+        }
+        for (let i = 0; i < remaining.length; i++) {
+            current.push(remaining[i]);
+            bt(current, [...remaining.slice(0,i), ...remaining.slice(i+1)]);
+            current.pop();
+        }
+    }
+    bt([], nums);
+    return result;
+}
+</pre>
+
+<h2>14. Key DSA Algorithm Patterns</h2>
+
+<h3>PATTERN 1 — Two Pointers</h3>
+<div class="real">🌍 Real-life: Two people walking toward each other from opposite ends of a hallway.</div>
+<pre>
+// Two Sum (sorted array)
+function twoSumSorted(nums, target) {
+    let left = 0, right = nums.length - 1;
+    while (left < right) {
+        let sum = nums[left] + nums[right];
+        if (sum === target) return [left, right];
+        else if (sum < target) left++;
+        else right--;
+    }
+    return [-1, -1];
+}
+</pre>
+
+<h3>PATTERN 2 — Sliding Window</h3>
+<div class="real">🌍 Real-life: Looking through a fixed-size window on a moving train.</div>
+<pre>
+// Maximum sum subarray of size k
+function maxSumSubarray(arr, k) {
+    let windowSum = 0, maxSum = -Infinity;
+    for (let i = 0; i < arr.length; i++) {
+        windowSum += arr[i];                 // expand window
+        if (i >= k - 1) {
+            maxSum = Math.max(maxSum, windowSum);
+            windowSum -= arr[i - k + 1];     // shrink window
+        }
+    }
+    return maxSum;
+}
+
+// Longest substring without repeating characters
+function lengthOfLongestSubstring(s) {
+    const seen = new Map();
+    let maxLen = 0, start = 0;
+    for (let end = 0; end < s.length; end++) {
+        if (seen.has(s[end]) && seen.get(s[end]) >= start)
+            start = seen.get(s[end]) + 1;
+        seen.set(s[end], end);
+        maxLen = Math.max(maxLen, end - start + 1);
+    }
+    return maxLen;
+}
+</pre>
+
+<h3>PATTERN 3 — Binary Search</h3>
+<div class="real">🌍 Real-life: Looking up a word in a dictionary — open to the middle, go left or right.</div>
+<pre>
+function binarySearch(arr, target) {
+    let left = 0, right = arr.length - 1;
+    while (left <= right) {
+        let mid = left + Math.floor((right - left) / 2);
+        if (arr[mid] === target) return mid;
+        else if (arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+// Lower bound (first index where arr[i] >= target)
+function lowerBound(arr, target) {
+    let left = 0, right = arr.length;
+    while (left < right) {
+        let mid = left + Math.floor((right - left) / 2);
+        if (arr[mid] < target) left = mid + 1;
+        else right = mid;
+    }
+    return left;
+}
+</pre>
+
+<h3>PATTERN 4 — DFS & BFS on Grids</h3>
+<pre>
+// Number of Islands (DFS on grid)
+function numIslands(grid) {
+    if (!grid.length) return 0;
+    let count = 0;
+    const rows = grid.length, cols = grid[0].length;
+
+    function dfs(r, c) {
+        if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] === '0')
+            return;
+        grid[r][c] = '0';     // mark visited
+        dfs(r+1,c); dfs(r-1,c); dfs(r,c+1); dfs(r,c-1);
+    }
+
+    for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++)
+            if (grid[r][c] === '1') { count++; dfs(r, c); }
+    return count;
+}
+</pre>
+
+<h3>PATTERN 5 — Dynamic Programming</h3>
+<div class="real">🌍 Real-life: Building a wall — each brick depends on the ones below it.</div>
+<pre>
+// Climbing Stairs (bottom-up)
+function climbStairs(n) {
+    if (n <= 2) return n;
+    let prev2 = 1, prev1 = 2;
+    for (let i = 3; i <= n; i++) {
+        let curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}
+
+// Longest Common Subsequence
+function lcs(text1, text2) {
+    const m = text1.length, n = text2.length;
+    const dp = Array.from({length: m+1}, () => new Array(n+1).fill(0));
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            if (text1[i-1] === text2[j-1])
+                dp[i][j] = dp[i-1][j-1] + 1;
+            else
+                dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);
+        }
+    }
+    return dp[m][n];
+}
+</pre>
+
+<h3>PATTERN 6 — Monotonic Stack</h3>
+<pre>
+// Next Greater Element
+function nextGreater(nums) {
+    const result = new Array(nums.length).fill(-1);
+    const stack = [];    // stores indices
+    for (let i = 0; i < nums.length; i++) {
+        while (stack.length && nums[i] > nums[stack[stack.length-1]])
+            result[stack.pop()] = nums[i];
+        stack.push(i);
+    }
+    return result;
+}
+</pre>
+
+<h3>PATTERN 7 — Union-Find (Disjoint Set)</h3>
+<pre>
+class UnionFind {
+    constructor(n) {
+        this.parent = Array.from({length: n}, (_, i) => i);
+        this.rank = new Array(n).fill(0);
+    }
+    find(x) {
+        if (this.parent[x] !== x)
+            this.parent[x] = this.find(this.parent[x]);   // path compression
+        return this.parent[x];
+    }
+    union(x, y) {
+        let px = this.find(x), py = this.find(y);
+        if (px === py) return false;
+        if (this.rank[px] < this.rank[py]) [px, py] = [py, px];
+        this.parent[py] = px;
+        if (this.rank[px] === this.rank[py]) this.rank[px]++;
+        return true;
+    }
+}
+</pre>
+
+<!-- ===== 15. Sorting ===== -->
+<h2>15. Sorting Algorithms</h2>
+
+<h3>Merge Sort — O(n log n), Stable</h3>
+<pre>
+function mergeSort(arr) {
+    if (arr.length <= 1) return arr;
+    const mid = Math.floor(arr.length / 2);
+    const left = mergeSort(arr.slice(0, mid));
+    const right = mergeSort(arr.slice(mid));
+    return merge(left, right);
+}
+
+function merge(left, right) {
+    const result = [];
+    let i = 0, j = 0;
+    while (i < left.length && j < right.length) {
+        if (left[i] <= right[j]) result.push(left[i++]);
+        else result.push(right[j++]);
+    }
+    return [...result, ...left.slice(i), ...right.slice(j)];
+}
+</pre>
+
+<h3>Quick Sort — O(n log n) avg</h3>
+<pre>
+function quickSort(arr, low = 0, high = arr.length - 1) {
+    if (low < high) {
+        const pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+    return arr;
+}
+
+function partition(arr, low, high) {
+    const pivot = arr[high];
+    let i = low;
+    for (let j = low; j < high; j++) {
+        if (arr[j] < pivot) {
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+            i++;
+        }
+    }
+    [arr[i], arr[high]] = [arr[high], arr[i]];
+    return i;
+}
+</pre>
+
+<!-- ===== 16. Async ===== -->
+<h2>16. Async/Await (Good to Know for JS Interviews)</h2>
+<pre>
+// Real-life: Ordering food — you get a "promise" (receipt).
+// Later it resolves (food arrives) or rejects (kitchen closed).
+
+async function getData() {
+    try {
+        const result = await fetch("/api/data");
+        const data = await result.json();
+        console.log(data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// Run multiple requests in parallel
+const [r1, r2] = await Promise.all([fetch("/a"), fetch("/b")]);
+</pre>
+
+<!-- ===== 17. Tricks ===== -->
+<h2>17. Useful JS Tricks for Competitive Programming</h2>
+<pre>
+// Fast input parsing
+let nums = "1 2 3 4 5".split(" ").map(Number);    // [1, 2, 3, 4, 5]
+
+// Infinity for initial values
+let maxVal = -Infinity;
+let minVal = Infinity;
+
+// Swap
+[a, b] = [b, a];
+
+// Clone array
+let copy = [...original];
+
+// Remove duplicates
+let unique = [...new Set(array)];
+
+// Sum an array
+let sum = arr.reduce((a, b) => a + b, 0);
+
+// Safe max/min (works for huge arrays)
+let max = arr.reduce((a,b) => Math.max(a,b), -Infinity);
+
+// Create range [0, 1, 2, ..., n-1]
+let range = Array.from({length: n}, (_, i) => i);
+
+// Frequency counter
+let freq = {};
+for (let item of arr) freq[item] = (freq[item] || 0) + 1;
+
+// Number ↔ Binary
+(255).toString(2);           // "11111111"
+parseInt("11111111", 2);     // 255
+</pre>
+
+<!-- ===== Big-O ===== -->
+<h2>Big-O Complexity Cheat Sheet</h2>
+
+<table>
+<tr><th>Complexity</th><th>Name</th><th>Example</th></tr>
+<tr><td>O(1)</td><td>Constant</td><td>Array access, hash map lookup</td></tr>
+<tr><td>O(log n)</td><td>Logarithmic</td><td>Binary search</td></tr>
+<tr><td>O(n)</td><td>Linear</td><td>Single loop, linear search</td></tr>
+<tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort, efficient sorts</td></tr>
+<tr><td>O(n²)</td><td>Quadratic</td><td>Nested loops, bubble sort</td></tr>
+<tr><td>O(2ⁿ)</td><td>Exponential</td><td>Recursive fib, subsets</td></tr>
+<tr><td>O(n!)</td><td>Factorial</td><td>Permutations</td></tr>
+</table>
+
+<h3>JS-Specific Operation Costs</h3>
+<table>
+<tr><th>Operation</th><th>Array</th><th>Map / Set</th><th>Object</th></tr>
+<tr><td>Access by index</td><td>O(1)</td><td>—</td><td>—</td></tr>
+<tr><td>Search (unsorted)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>push / pop</td><td>O(1)</td><td>—</td><td>—</td></tr>
+<tr><td>shift / unshift</td><td>O(n)</td><td>—</td><td>—</td></tr>
+<tr><td>Insert / Delete</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>sort()</td><td>O(n log n)</td><td>—</td><td>—</td></tr>
+<tr><td>includes / indexOf</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+</table>
+
 </body>
 </html>
